@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>YTime - Free Work-Break Time Tracker</title>
+<meta name="description" content="Free open source time tracker that works entirely in your browser. Track work and break time offline with no registration required. Download as single HTML file.">
+<meta name="author" content="YTime">
+<link rel="canonical" href="https://ytime.app/">
+
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#6C5AC4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="YTime">
+
+<meta property="og:title" content="YTime - Free Work-Break Time Tracker">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:description" content="Simple time tracker that works entirely in your browser. No registration, works offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ytime.app/">
+<meta property="og:image" content="https://ytime.app/assets/og-image.png">
+<meta property="og:site_name" content="YTime">
+
+<meta name="twitter:site" content="@tinkerandcode">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YTime - Free Work-Break Time Tracker">
+<meta name="twitter:description" content="Simple time tracker that works entirely in your browser. No registration, no data collection, works offline.">
+<meta name="twitter:image" content="https://ytime.app/assets/og-image.png">
+<meta name="twitter:image:alt" content="YTime - free offline time tracker in your browser">
+
+<link
+  rel="icon"
+  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xml:space='preserve' width='16px' height='16px' viewBox='0 0 128 128'%3E%3Cpath fill='%23353697' d='m25 119-2-2-1-2c0-2 1-3 4-3l1-1v-3c0-8 0-13 3-18 2-6 9-13 17-19 5-3 6-4 6-7l-1-4-6-5-10-9-7-10a42 42 0 0 1-2-15v-4h-1l-3-1-1-2 2-4h80l2 4-1 2-3 1h-1v4a34 34 0 0 1-9 26l-11 8-5 5-1 5 5 6c4 2 7 4 9 7 9 9 13 17 12 30v3l1 1c3 0 4 1 4 3s-1 4-3 4H25zm71-10V97l-3-7c-3-6-7-10-15-16-4-2-6-4-7-6l-1-6c1-4 2-6 8-10a62 62 0 0 0 13-12c2-3 4-6 4-9 1-3 2-8 1-12v-2H32v3c-1 6 0 12 3 17s7 9 14 15c7 4 11 9 8 16l-6 6c-7 5-11 8-14 13-4 5-6 12-5 22v2h64ZM70 77c29-70 14-35 0 0z'/%3E%3Cpath fill='%2300885b' d='M63 66v-3c-1-5-1-6-3-8l-7-7c-7-5-10-8-12-13-2-3-3-6-3-10v-2l1-1a1366 1366 0 0 1 51 0l1 3c0 4-1 7-3 10-2 5-5 8-12 13l-7 6c-2 2-3 4-3 8l-1 4h-2z'/%3E%3Cpath fill='%23d43b3b' d='M64 74c-15 0-27 19-27 30v3h53l1-3c0-11-12-30-26-30h-1zM38 99v1-1zm52 0v1-1zm-53 6v1-1zm54 0v1l-1-1h1z'/%3E%3C/svg%3E"
+/>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Organization",
+      "name":"tinker&code",
+      "url":"https://tinkerandcode.space", 
+      "brand":{"@type":"Brand","name":"tinker&code"},
+      "sameAs":[
+        "https://github.com/DraggonFantasy",
+        "https://www.youtube.com/@tinkerandcode",
+        "https://twitter.com/tinkerandcode"
+      ]
+    },
+    {
+      "@type":"WebSite",
+      "name":"YTime",
+      "url":"https://ytime.app/",
+      "brand":{"@type":"Brand","name":"tinker&code"}
+    },
+    {
+      "@type":"WebApplication",
+      "name":"YTime",
+      "url":"https://ytime.app/",
+      "description":"Free open source time tracker for work and breaks that works entirely in your browser.",
+      "applicationCategory":"ProductivityApplication",
+      "operatingSystem":"Web",
+      "isAccessibleForFree":true,
+      "browserRequirements":"Requires JavaScript",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "brand":{"@type":"Brand","name":"tinker&code"},
+      "creator":{"@type":"Organization","name":"tinker&code"}
+    },
+    {
+      "@type":"SoftwareSourceCode",
+      "name":"YTime",
+      "programmingLanguage":["HTML","CSS","JavaScript"],
+      "codeRepository":"https://github.com/DraggonFantasy/ytime",
+      "license":"https://opensource.org/licenses/MIT",
+      "url":"https://ytime.app/",
+      "creator":{"@type":"Organization","name":"tinker&code"}
+    }
+  ]
+}
+</script>
+
+  <style>
+/* ========== Reset & Vars ========== */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gradient-1:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+  --bg:var(--gradient-1);
+  --fg:#fff;
+  --muted:rgba(255,255,255,.6);
+  --panel:rgba(255,255,255,.08);
+  --panel-border:rgba(255,255,255,.1);
+  --btn-bg:rgba(255,255,255,.2);
+  --btn-bg-hover:rgba(255,255,255,.3);
+  --accent-work:#43e97b;
+  --accent-break:#f5576c;
+}
+body.theme-white{--bg:#fff;--fg:#333;--muted:rgba(0,0,0,.6);--panel:rgba(0,0,0,.04);--panel-border:rgba(0,0,0,.08);--btn-bg:rgba(0,0,0,.08);--btn-bg-hover:rgba(0,0,0,.12)}
+body.theme-black{--bg:#1a1a1a;--fg:#fff}
+body.theme-light{--bg:#d6d6d6;--fg:#333;--muted:rgba(0,0,0,.9)}
+body.theme-dark{--bg:#2d2d2d;--fg:#fff}
+
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;
+  min-height:100vh;display:flex;justify-content:center;align-items:center;
+  background:var(--bg);color:var(--fg);overflow-x:hidden;transition:background .3s ease;position:relative
+}
+body::before{content:'';position:fixed;inset:0;background:inherit;z-index:-1}
+
+nav > a { margin: 0 0.5rem; }
+
+footer{
+  text-align:center;
+  transform:translateY(2.5rem);
+  opacity: 0.6;
+}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--fg)}
+
+/* ========== Layout ========== */
+.container{width:90%;max-width:1400px;display:flex;gap:2rem;align-items:flex-start;padding:2rem 0}
+.main{flex:1;display:flex;flex-direction:column;align-items:center;gap:2rem;min-height:80vh;justify-content:center}
+
+/* ========== Timer ========== */
+.timer-container{position:relative;display:inline-block}
+.timer-controls{position:absolute;right:-90px;top:50%;transform:translateY(-50%);display:none;gap:.5rem;flex-direction:column}
+.timer-container:hover .timer-controls{display:flex}
+.timer-controls button{padding:.5rem 1rem;font-size:.9rem;white-space:nowrap;flex:none}
+
+.timer-display{font-size:clamp(3rem,8vw,6rem);font-weight:200;letter-spacing:.1em;text-shadow:0 2px 20px rgba(0,0,0,.1);cursor:pointer}
+.timer-segment{display:inline-block;min-width:1.2em;text-align:center;border-radius:4px;transition:background .15s}
+.timer-segment:hover{background:rgba(255,255,255,.1)}
+body.theme-white .timer-segment:hover,
+body.theme-light .timer-segment:hover{background:rgba(0,0,0,.05)}
+.timer-segment.editing{background:rgba(255,255,255,.2);outline:2px solid rgba(255,255,255,.4);cursor:ns-resize}
+body.theme-white .timer-segment.editing,
+body.theme-light .timer-segment.editing{background:rgba(0,0,0,.1);outline:2px solid rgba(0,0,0,.2)}
+.time-zero{opacity:.3}
+
+/* ========== Text & Controls ========== */
+.status{font-size:clamp(1rem,3vw,1.5rem);opacity:.8;text-transform:uppercase;letter-spacing:.2em}
+.controls{display:flex;flex-direction:column;gap:1rem;align-items:center;width:100%;max-width:400px}
+.task-input{width:100%;padding:1rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;color:inherit;font-size:1rem;outline:0;transition:all .2s;backdrop-filter:blur(10px)}
+.task-input::placeholder{color:rgba(255,255,255,.5)}
+body.theme-white .task-input,body.theme-light .task-input{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.1)}
+body.theme-white .task-input::placeholder,body.theme-light .task-input::placeholder{color:rgba(0,0,0,.4)}
+body.theme-black .task-input,body.theme-dark .task-input{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+.task-input:focus{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4)}
+body.theme-white .task-input:focus,body.theme-light .task-input:focus{background:rgba(0,0,0,.08);border-color:rgba(0,0,0,.2)}
+
+.button-group{display:grid;grid-template-columns:1fr 1fr;gap:1rem;width:100%;max-width:400px}
+.button-group>button{min-width:0}
+#pauseBtn{grid-column:1 / -1;width:100%;justify-self:center}
+
+button{flex:1;padding:1.2rem 2rem;font-size:1.1rem;font-weight:500;border:0;border-radius:12px;cursor:pointer;background:var(--btn-bg);color:inherit;transition:transform .15s,background .15s;backdrop-filter:blur(10px);letter-spacing:.05em}
+button:hover{background:var(--btn-bg-hover);transform:translateY(-2px)}
+button:active{transform:none}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.stop{background:rgba(255,100,100,.3)}
+.stop:hover{background:rgba(255,100,100,.4)}
+
+/* ========== Stats ========== */
+.stats{display:flex;gap:3rem;margin-top:2rem}
+.stat{text-align:center}
+.stat-label{font-size:.9rem;opacity:.7;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem}
+.stat-value{font-size:2rem;font-weight:300}
+
+/* ========== Log Panel ========== */
+.log-panel{width:380px;max-height:80vh;background:var(--panel);backdrop-filter:blur(30px);border-radius:20px;padding:0;overflow:hidden;transition:all .25s cubic-bezier(.4,0,.2,1);border:1px solid var(--panel-border)}
+.log-panel.collapsed{width:80px;padding:0}
+.log-header{display:flex;justify-content:space-between;align-items:center;padding:1.5rem;border-bottom:1px solid var(--panel-border);transition:all .2s}
+.log-panel.collapsed .log-header{padding:1.5rem 1rem;border-bottom:none;flex-direction:column;gap:.5rem}
+.log-title{font-size:1.1rem;font-weight:500;letter-spacing:.05em;white-space:nowrap;transition:opacity .2s}
+.log-panel.collapsed .log-title{opacity:0;width:0;height:0;overflow:hidden}
+.toggle-log{background:none;border:0;color:inherit;cursor:pointer;padding:.5rem;margin-left:16px;opacity:.7;transition:all .2s;font-size:1.2rem;line-height:1;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px;flex-shrink:0}
+.toggle-log:hover{opacity:1;background:rgba(255,255,255,.1)}
+body.theme-white .toggle-log:hover,body.theme-light .toggle-log:hover{background:rgba(0,0,0,.05)}
+.log-panel.collapsed .toggle-log{writing-mode:vertical-rl;text-orientation:mixed;width:auto;height:auto;font-size:.8rem;padding:.75rem .5rem;margin-left:0;letter-spacing:.1em;font-weight:500;text-transform:uppercase}
+
+.log-content-wrapper{max-height:calc(80vh - 80px);overflow-y:auto;padding:1.5rem;transition:opacity .2s;overflow-x:hidden;}
+.log-panel.collapsed .log-content-wrapper{opacity:0;pointer-events:none;padding:0;max-height:0}
+
+.log-day{margin-bottom:2rem}
+.log-day:last-child{margin-bottom:0}
+.log-day-header{font-size:.75rem;opacity:.5;margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.15em;font-weight:600}
+
+.log-entry{background:rgba(255,255,255,.05);padding:.875rem;border-radius:10px;margin-bottom:.5rem;font-size:.9rem;transition:background .15s;border-left:3px solid transparent;position:relative}
+.log-entry:hover{background:rgba(255,255,255,.08)}
+body.theme-white .log-entry,body.theme-light .log-entry{background:rgba(0,0,0,.03)}
+body.theme-white .log-entry:hover,body.theme-light .log-entry:hover{background:rgba(0,0,0,.05)}
+.log-entry:last-child{margin-bottom:0}
+.log-entry.work{border-left-color:var(--accent-work)}
+.log-entry.break{border-left-color:var(--accent-break)}
+.log-entry.current{background:rgba(255,255,255,.1)}
+body.theme-white .log-entry.current,body.theme-light .log-entry.current{background:rgba(0,0,0,.06)}
+.log-entry-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.5rem;padding-right:28px}
+.log-entry-time,.log-entry-duration{cursor:pointer;padding:2px 4px;border-radius:4px;transition:background .15s}
+.log-entry-time{opacity:.6;font-size:.75rem;font-weight:500}
+.log-entry-duration{font-weight:600;font-size:.85rem;opacity:.9}
+.log-entry-time:hover,.log-entry-duration:hover{background:rgba(255,255,255,.1)}
+body.theme-white .log-entry-time:hover,body.theme-light .log-entry-time:hover,
+body.theme-white .log-entry-duration:hover,body.theme-light .log-entry-duration:hover{background:rgba(0,0,0,.05)}
+.log-entry-text{opacity:.8;font-size:.85rem;line-height:1.4;margin-top:.25rem;cursor:text;border-radius:4px;padding:2px 4px;margin:4px -4px 0 -4px;transition:background .15s}
+.log-entry-text:hover{background:rgba(255,255,255,.05)}
+body.theme-white .log-entry-text:hover,body.theme-light .log-entry-text:hover{background:rgba(0,0,0,.03)}
+.log-entry-text[contenteditable="true"]{background:rgba(255,255,255,.1);outline:1px solid rgba(255,255,255,.3);opacity:1}
+body.theme-white .log-entry-text[contenteditable="true"],body.theme-light .log-entry-text[contenteditable="true"]{background:rgba(0,0,0,.05);outline:1px solid rgba(0,0,0,.2)}
+
+.delete-btn{position:absolute;top:.875rem;right:.5rem;background:rgba(245,87,108,.85);border:0;color:#fff;cursor:pointer;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;line-height:1;opacity:0;pointer-events:none;transition:all .15s;padding:0;flex:none}
+.log-entry:hover .delete-btn{opacity:1;pointer-events:auto}
+.delete-btn:hover{background:#f5576c;transform:scale(1.06)}
+
+/* ========== Settings (FAB & Menu) ========== */
+.settings-btn{position:fixed;bottom:2rem;right:2rem;width:50px;height:50px;border-radius:50%;background:var(--btn-bg);backdrop-filter:blur(10px);border:1px solid var(--panel-border);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s,opacity .2s,background .2s;opacity:.8;color:inherit;padding:0}
+.settings-btn:hover{opacity:1;transform:rotate(90deg) scale(1.05)}
+.settings-menu{position:fixed;bottom:5rem;right:2rem;background:rgba(255,255,255,.95);backdrop-filter:blur(20px);border-radius:12px;padding:1rem;min-width:250px;box-shadow:0 10px 40px rgba(0,0,0,.2);display:none;color:#333}
+.settings-menu.show{display:block;animation:slideIn .2s ease}
+@keyframes slideIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.setting-item{margin-bottom:1rem}
+.setting-item:last-child{margin-bottom:0}
+.setting-label{display:block;font-size:.9rem;margin-bottom:.5rem;font-weight:500}
+.setting-item select,.setting-item button{width:100%;padding:.5rem;border-radius:6px;border:1px solid rgba(0,0,0,.1);background:#fff;color:#333;cursor:pointer}
+.setting-item button{background:#667eea;color:#fff;border:0;font-weight:500}
+.setting-item button:hover{background:#5568d3}
+.checkbox-wrapper{display:flex;align-items:center;gap:.5rem}
+.checkbox-wrapper input{width:auto}
+
+/* ========== Modals (Shared) ========== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.3);display:none;z-index:999}
+.modal-overlay.show{display:block}
+
+/* base styles applied to both modals */
+.time-adjust-modal,
+.confirm-dialog{
+  position:fixed;
+  left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(20px);
+  border-radius:12px;
+  padding:2rem;
+  min-width:300px;
+  box-shadow:0 10px 40px rgba(0,0,0,.3);
+  display:none;
+  color:#333;
+  z-index:1000;
+  opacity:0;
+  transition:opacity .2s;
+}
+.time-adjust-modal.show,
+.confirm-dialog.show{display:block;opacity:1}
+
+.time-adjust-modal h3,
+.confirm-dialog h3{margin-bottom:1rem;font-size:1.2rem}
+
+.time-adjust-modal input{
+  width:100%;
+  padding:.75rem;
+  border-radius:6px;
+  border:1px solid rgba(0,0,0,.2);
+  font-size:1rem;
+  margin-bottom:.5rem;
+}
+.time-adjust-modal .hint{font-size:.85rem;opacity:.6;margin-bottom:1rem}
+
+.time-adjust-modal .button-group,
+.confirm-dialog .button-group{display:flex;gap:.5rem;margin-top:1rem}
+
+.time-adjust-modal button,
+.confirm-dialog button{
+  flex:1;padding:.75rem;border-radius:6px;border:0;cursor:pointer;font-size:1rem;font-weight:500
+}
+.time-adjust-modal .btn-primary{background:#667eea;color:#fff}
+.time-adjust-modal .btn-secondary{background:#e0e0e0;color:#333}
+
+.confirm-dialog .btn-danger{background:#f5576c;color:#fff}
+.confirm-dialog .btn-secondary{background:#e0e0e0;color:#333}
+.confirm-dialog button:focus{outline:2px solid rgba(0,0,0,.4);outline-offset:2px}
+
+/* ========== Responsive ========== */
+@media (max-width:1024px){
+  .container{flex-direction:column;align-items:center;padding-top:5rem}
+  .main{min-height:auto}
+  footer{position:relative;left:auto;transform:none}
+  .log-panel{width:100%;max-width:600px}
+  .log-panel.collapsed{width:100%;max-height:60px}
+  .log-panel.collapsed .toggle-log{writing-mode:horizontal-tb;text-orientation:mixed}
+}
+@media (max-width:640px){
+  footer{flex-direction:column;gap:.5rem}
+  .stats{gap:1.5rem}
+  .stat-value{font-size:1.5rem}
+  .button-group{grid-template-columns:1fr}
+}
+
+/* ========== Optional Font Presets ========== */
+body.font-serif{font-family:Georgia,serif}
+body.font-mono{font-family:"Courier New",monospace}
+body.font-sans{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;scroll-behavior:auto !important}
+}
+  </style>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="bfe570fd-bbf2-4381-bf33-f316643b5c67" data-domains="ytime.app"></script>
+</head>
+
+<body>
+    <div style="position:absolute;top:10px;left:10px;overflow:hidden;display:flex;align-items:center">
+      <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="32" height="32" viewBox="0 0 128 128">
+        <path fill="#353697"
+          d="m25 119-2-2-1-2c0-2 1-3 4-3l1-1v-3c0-8 0-13 3-18 2-6 9-13 17-19 5-3 6-4 6-7l-1-4-6-5-10-9-7-10a42 42 0 0 1-2-15v-4h-1l-3-1-1-2 2-4h80l2 4-1 2-3 1h-1v4a34 34 0 0 1-9 26l-11 8-5 5-1 5 5 6c4 2 7 4 9 7 9 9 13 17 12 30v3l1 1c3 0 4 1 4 3s-1 4-3 4H25zm71-10V97l-3-7c-3-6-7-10-15-16-4-2-6-4-7-6l-1-6c1-4 2-6 8-10a62 62 0 0 0 13-12c2-3 4-6 4-9 1-3 2-8 1-12v-2H32v3c-1 6 0 12 3 17s7 9 14 15c7 4 11 9 8 16l-6 6c-7 5-11 8-14 13-4 5-6 12-5 22v2h64ZM70 77c29-70 14-35 0 0z" />
+        <path fill="#00885b"
+          d="M63 66v-3c-1-5-1-6-3-8l-7-7c-7-5-10-8-12-13-2-3-3-6-3-10v-2l1-1a1366 1366 0 0 1 51 0l1 3c0 4-1 7-3 10-2 5-5 8-12 13l-7 6c-2 2-3 4-3 8l-1 4h-2z" />
+        <path fill="#d43b3b"
+          d="M64 74c-15 0-27 19-27 30v3h53l1-3c0-11-12-30-26-30h-1zM38 99v1-1zm52 0v1-1zm-53 6v1-1zm54 0v1l-1-1h1z" />
+      </svg>
+      <div style="display:flex;flex-direction:column">
+        <h1 style="font-size:11pt">YTime</h1>
+        <h2 style="font-size:8pt">Free Open-Source Time Tracker</h2>
+      </div>
+    </div>
+
+  <div class="container">
+    <main role="main" class="main">
+      <div class="status" id="status" role="status" aria-live="polite">Ready</div>
+      <div class="timer-container">
+        <div class="timer-display" id="timer">
+          <span class="timer-segment" data-unit="h">00</span>:<span class="timer-segment" data-unit="m">00</span>:<span
+            class="timer-segment" data-unit="s">00</span>
+        </div>
+        <div class="timer-controls">
+          <button id="addTimeBtn" aria-label="Add time manually">Add time</button>
+          <button id="subTimeBtn" aria-label="Subtract time manually">Sub time</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input type="text" class="task-input" id="taskInput" placeholder="What are you working on?">
+      </div>
+      <div class="button-group">
+        <button id="workBtn">Work</button>
+        <button id="breakBtn">Break</button>
+        <button id="pauseBtn" disabled>Pause</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Work Today</div>
+          <div class="stat-value" id="workTotal">00:00:00</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Break Today</div>
+          <div class="stat-value" id="breakTotal">00:00:00</div>
+        </div>
+      </div>
+
+      <footer>
+        <nav style="margin-bottom: 0.3rem;">
+
+          <a href="/features.html">Features</a> | 
+          <a href="/faq.html">FAQ</a> | 
+          <a href="/compare.html">Compare</a> | 
+          <a href="/changelog.html">Changelog</a> | 
+          <a href="/privacy.html">Privacy Policy</a> | 
+          <a href="https://github.com/DraggonFantasy/ytime" target="_blank" rel="noopener">GitHub</a> |
+          <a href="https://tinkerandcode.space" target="_blank" rel="noopener">Tinker&Code</a>
+
+        </nav>
+        <p>© 2025 YTime - Free Time Tracker</p>
+      </footer>
+    </main>
+
+    <aside class="log-panel" id="logPanel" aria-label="Time Log">
+      <div class="log-header">
+        <div class="log-title">Time Log</div>
+        <button class="toggle-log" id="toggleLog" aria-expanded="true" aria-controls="logContent">←</button>
+      </div>
+      <div class="log-content-wrapper">
+        <div id="logContent"></div>
+      </div>
+    </aside>
+  </div>
+
+  <button class="settings-btn" id="settingsBtn" aria-label="Settings" aria-expanded="false" aria-controls="settingsMenu" aria-haspopup="true">
+<svg alt="Settings" aria-hidden="true" fill="currentColor" height="22" width="22" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <path d="M501.333 192h-62.827c-3.947-8.32-8.64-18.133-14.72-28.8l43.093-42.987c4.16-4.16 4.16-10.88 0-15.04L406.613 44.8a10.65 10.65 0 00-15.146 0L348.48 88.107c-10.987-5.547-23.893-10.027-33.813-13.547l-5.333-1.92V10.667C309.333 4.8 304.533 0 298.667 0h-85.333c-5.867 0-10.667 4.8-10.667 10.667v61.867l-5.44 1.92C187.2 77.973 174.293 82.56 163.307 88l-43.413-43.2c-4.267-4.053-10.88-4.053-15.04 0l-60.267 60.373c-4.16 4.16-4.16 10.88 0 15.04L87.68 163.2c-6.827 11.733-11.733 21.76-14.933 28.8h-62.08C4.8 192 0 196.8 0 202.667V288c0 5.867 4.8 10.667 10.667 10.667h59.84c4.16 23.467 10.347 36.48 17.173 48l-43.2 44.16c-4.053 4.16-4.053 10.773 0 14.933l60.373 60.8a10.65 10.65 0 0015.146.107l43.307-43.093c11.093 5.653 24.213 10.347 34.24 13.973l5.227 1.92v61.867c0 5.867 4.8 10.667 10.667 10.667h85.333c5.867 0 10.667-4.8 10.667-10.667v-62.08l5.333-1.92c9.92-3.52 22.827-8.107 33.813-13.653l43.2 43.307a10.65 10.65 0 0015.146 0L467.2 406.72c4.16-4.053 4.16-10.773.107-14.933l-43.093-44.8.427-.533c7.893-11.307 13.227-20.587 16.853-47.787h59.84c5.867 0 10.667-4.8 10.667-10.667v-85.333C512 196.8 507.2 192 501.333 192zm-10.666 85.333h-58.773c-5.44 0-10.027 4.16-10.667 9.6-3.307 31.787-7.893 38.293-14.293 47.36-1.813 2.56-3.627 5.227-5.653 8.427-2.56 4.16-1.92 9.493 1.387 12.907l41.813 43.52-45.333 45.333-41.173-41.28c-3.52-3.52-8.853-4.16-13.12-1.6-10.24 6.293-25.813 11.733-37.227 15.787-5.227 1.813-9.813 3.52-13.013 4.8-3.947 1.707-6.507 5.547-6.507 9.813v58.667h-64v-58.56c0-4.267-2.56-8.213-6.507-9.813-3.2-1.387-7.68-2.987-12.8-4.8-11.52-4.16-27.413-9.813-37.76-16.107-4.16-2.56-9.6-1.92-13.12 1.6l-41.387 41.173-45.44-45.76 41.6-42.453c3.413-3.52 4.053-8.853 1.493-13.013-8.747-14.293-15.68-25.6-19.947-56.213-.747-5.227-5.227-9.173-10.56-9.173H21.333v-64H79.68c4.267 0 8.213-2.56 9.813-6.507 5.867-13.76 12.8-26.987 20.693-39.787 2.56-4.16 1.92-9.6-1.6-13.12L67.2 112.64l45.227-45.227 41.387 41.387c3.52 3.52 8.853 4.16 13.12 1.6 10.24-6.187 25.92-11.733 37.333-15.787 5.333-1.92 9.92-3.52 13.227-4.907C221.44 88 224 84.16 224 79.893v-58.56h64v58.56c0 4.267 2.56 8.213 6.507 9.813 3.2 1.387 7.787 2.987 13.013 4.8 11.413 4.053 26.987 9.6 37.227 15.787 4.267 2.56 9.6 1.92 13.12-1.6l41.173-41.387 45.227 45.227L402.88 153.92c-3.52 3.52-4.16 8.853-1.6 13.12 6.72 11.307 12.907 23.04 18.453 35.093l2.453 5.227c1.813 3.733 5.547 6.08 9.6 6.08h58.88v63.893zM256 149.12c-58.773 0-106.56 47.893-106.56 106.88 0 58.987 47.893 106.88 106.56 106.88 58.667 0 106.667-48 106.667-106.88S314.773 149.12 256 149.12zm85.333 106.987c0 47.04-38.187 85.333-85.333 85.44-47.893.107-86.72-39.253-85.653-87.36.96-45.333 37.867-82.453 83.2-83.627 48.213-1.28 87.68 37.44 87.787 85.333 0 .107 0 .107 0 .214z"/>
+</svg>
+  </button>
+
+  <div class="settings-menu" id="settingsMenu">
+
+    <div class="setting-item">
+      <label class="setting-label">Color Theme</label>
+      <select id="themeSelect">
+        <option value="gradient-1">Colorful</option>
+        <option value="theme-white">White</option>
+        <option value="theme-black">Black</option>
+        <option value="theme-light">Light Grey</option>
+        <option value="theme-dark">Dark Grey</option>
+      </select>
+    </div>
+
+    <div class="setting-item">
+      <label class="setting-label">Ticking Sound</label>
+      <select id="soundSelect">
+        <option value="none">None</option>
+        <option value="8bit">8-bit</option>
+        <option value="click">Click</option>
+        <option value="beep">Beep</option>
+      </select>
+    </div>
+
+    <div class="setting-item">
+      <label class="setting-label">Font Style</label>
+      <select id="fontSelect">
+        <option value="sans">Sans Serif</option>
+        <option value="serif">Serif</option>
+        <option value="mono">Monospace</option>
+      </select>
+    </div>
+
+    <div class="setting-item">
+      <button id="importBtn">Import Time Log</button>
+    </div>
+    <div class="setting-item">
+      <button id="exportBtn">Export Time Log</button>
+    </div>
+  </div>
+  <input type="file" id="importFileInput" accept=".csv" style="display: none;">
+
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true"></div>
+  <div class="time-adjust-modal" id="timeAdjustModal"
+    role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="timeAdjustHint" tabindex="-1">
+    <h3 id="modalTitle">Add Time</h3>
+    <input type="text" id="timeAdjustInput" placeholder="e.g., 1:30, 45m, 2h">
+    <div class="hint" id="timeAdjustHint">Format: hh:mm:ss, hh:mm, or [number] s/m/h</div>
+    <div class="button-group">
+      <button class="btn-secondary" id="modalCancel">Cancel</button>
+      <button class="btn-primary" id="modalConfirm">Apply</button>
+    </div>
+  </div>
+
+  <div class="confirm-dialog" id="confirmDialog"
+    role="dialog" aria-modal="true" aria-labelledby="confirmTitle" tabindex="-1">
+    <h3 id="confirmTitle">Delete Entry?</h3>
+    <p>Are you sure you want to delete this time log entry? This action cannot be undone.</p>
+    <div class="button-group">
+      <button class="btn-secondary" id="confirmCancel">Cancel</button>
+      <button class="btn-danger" id="confirmDelete">Delete</button>
+    </div>
+  </div>
+
+
+  <script>
+      const state = {
+        mode: null,
+        running: false,
+        paused: false,
+        pausedAt: null,
+        accumulatedSeconds: 0,
+        currentSeconds: 0,
+        manuallyShiftedSeconds: 0,
+        currentTask: '',
+        currentStartTime: null,
+        originalStartTime: null,
+        workTodaySeconds: 0,
+        breakTodaySeconds: 0,
+        log: [],
+        settings: {
+          theme: 'gradient-1',
+          sound: 'none',
+          font: 'sans'
+        },
+        pendingDeleteIndex: null
+      };
+      let intervalId = null;
+      let audioContext = null;
+
+      const els = {
+        timer: document.getElementById('timer'),
+        status: document.getElementById('status'),
+        workBtn: document.getElementById('workBtn'),
+        breakBtn: document.getElementById('breakBtn'),
+        pauseBtn: document.getElementById('pauseBtn'),
+        taskInput: document.getElementById('taskInput'),
+        workTotal: document.getElementById('workTotal'),
+        breakTotal: document.getElementById('breakTotal'),
+        logPanel: document.getElementById('logPanel'),
+        logContent: document.getElementById('logContent'),
+        toggleLog: document.getElementById('toggleLog'),
+        settingsBtn: document.getElementById('settingsBtn'),
+        settingsMenu: document.getElementById('settingsMenu'),
+        themeSelect: document.getElementById('themeSelect'),
+        soundSelect: document.getElementById('soundSelect'),
+        fontSelect: document.getElementById('fontSelect'),
+        exportBtn: document.getElementById('exportBtn'),
+        importBtn: document.getElementById('importBtn'),
+        importFileInput: document.getElementById('importFileInput'),
+        addTimeBtn: document.getElementById('addTimeBtn'),
+        subTimeBtn: document.getElementById('subTimeBtn'),
+        modalOverlay: document.getElementById('modalOverlay'),
+        timeAdjustModal: document.getElementById('timeAdjustModal'),
+        timeAdjustInput: document.getElementById('timeAdjustInput'),
+        modalTitle: document.getElementById('modalTitle'),
+        modalCancel: document.getElementById('modalCancel'),
+        modalConfirm: document.getElementById('modalConfirm'),
+        confirmDialog: document.getElementById('confirmDialog'),
+        confirmCancel: document.getElementById('confirmCancel'),
+        confirmDelete: document.getElementById('confirmDelete'),
+      };
+
+      function formatTime(seconds) {
+        const h = Math.floor(seconds / 3600);
+        const m = Math.floor((seconds % 3600) / 60);
+        const s = seconds % 60;
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function formatTimeWithOpacity(seconds) {
+        const h = Math.floor(seconds / 3600);
+        const m = Math.floor((seconds % 3600) / 60);
+        const s = seconds % 60;
+        const hStr = String(h).padStart(2, '0');
+        const mStr = String(m).padStart(2, '0');
+        const sStr = String(s).padStart(2, '0');
+
+        return `<span class="${h === 0 ? 'time-zero' : ''}">${hStr}:</span><span class="${h === 0 && m === 0 ? 'time-zero' : ''}">${mStr}:</span>${sStr}`;
+      }
+
+      function updateDisplay() {
+        updateTimerDisplay();
+        updatePageTitle();
+
+        let liveWorkTotal = state.workTodaySeconds;
+        let liveBreakTotal = state.breakTodaySeconds;
+
+        if (state.mode === 'work') {
+          liveWorkTotal += state.currentSeconds;
+        } else if (state.mode === 'break') {
+          liveBreakTotal += state.currentSeconds;
+        }
+
+        els.workTotal.textContent = formatTime(liveWorkTotal);
+        els.breakTotal.textContent = formatTime(liveBreakTotal);
+
+        if (state.mode === 'work') {
+          els.status.textContent = state.paused ? 'Work Paused' : 'Working';
+        } else if (state.mode === 'break') {
+          els.status.textContent = state.paused ? 'Break Paused' : 'On Break';
+        } else {
+          els.status.textContent = 'Ready';
+        }
+      }
+
+      function updateWorkBreakButtons() {
+        if (state.mode === 'work' && state.running) {
+          els.workBtn.textContent = 'Stop work';
+          els.workBtn.classList.add('stop');
+          els.workBtn.disabled = false;
+        } else {
+          els.workBtn.textContent = 'Work';
+          els.workBtn.classList.remove('stop');
+          els.workBtn.disabled = state.paused;
+        }
+
+        if (state.mode === 'break' && state.running) {
+          els.breakBtn.textContent = 'Stop break';
+          els.breakBtn.classList.add('stop');
+          els.breakBtn.disabled = false;
+        } else {
+          els.breakBtn.textContent = 'Break';
+          els.breakBtn.classList.remove('stop');
+          els.breakBtn.disabled = state.paused;
+        }
+      }
+
+      function playTick() {
+        if (state.settings.sound === 'none') return;
+
+        if (!audioContext) {
+          audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
+        const t = audioContext.currentTime;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+
+        if (state.settings.sound === '8bit') {
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(550, t);
+          osc.frequency.linearRampToValueAtTime(520, t + 0.035);
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.linearRampToValueAtTime(0.12, t + 0.003);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.035);
+          osc.start(t);
+          osc.stop(t + 0.04);
+        } else if (state.settings.sound === 'click') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(1500, t);
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.linearRampToValueAtTime(0.15, t + 0.002);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.02);
+          osc.start(t);
+          osc.stop(t + 0.025);
+        } else if (state.settings.sound === 'beep') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, t);
+          osc.frequency.setTargetAtTime(860, t, 0.08);
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.linearRampToValueAtTime(0.12, t + 0.005);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+          osc.start(t);
+          osc.stop(t + 0.18);
+        }
+      }
+
+      function tick() {
+        if (!state.running || state.paused) return;
+
+        const now = Date.now();
+        const startTime = new Date(state.currentStartTime).getTime();
+        const elapsedSeconds = Math.floor((now - startTime) / 1000) + state.accumulatedSeconds + state.manuallyShiftedSeconds;
+
+        state.currentSeconds = elapsedSeconds;
+
+        updateDisplay();
+        // renderLog();
+        updateCurrentLogRow();
+        playTick();
+
+        saveState();
+      }
+
+      function updatePageTitle() {
+        const baseTitle = "YTime - Free Work-Break Time Tracker";
+        
+        if (state.running || state.isPaused) {
+          const timeStr = formatTime(state.currentSeconds);
+          const mode = state.mode === 'work' ? 'Work' : 'Break';
+          document.title = `${timeStr} - ${mode} | YTime`;
+        } else {
+          document.title = baseTitle;
+        }
+      }
+
+      function updateCurrentLogRow() {
+        const el = els.logContent.querySelector('.log-entry.current .log-entry-duration');
+        if (el) {
+          el.innerHTML = formatTimeWithOpacity(state.currentSeconds);
+        }
+      }
+
+      function startTimer(mode) {
+        if (state.mode && state.mode !== mode) {
+          stopTimer();
+        }
+
+        state.mode = mode;
+        state.running = true;
+        state.paused = false;
+        state.pausedAt = null;
+        state.currentStartTime = new Date().toISOString();
+        state.originalStartTime = new Date().toISOString();
+        state.accumulatedSeconds = 0;
+        state.currentSeconds = 0;
+        state.manuallyShiftedSeconds = 0;
+
+        state.currentTask = els.taskInput.value.trim();
+
+        setPulseInterval();
+
+        updateWorkBreakButtons();
+        els.pauseBtn.disabled = false;
+        els.pauseBtn.textContent = 'Pause';
+
+        updateDisplay();
+        renderLog();
+        saveState();
+      }
+
+      function stopTimer() {
+        if (state.mode && state.currentStartTime) {
+          const finalDuration = state.currentSeconds;
+
+          if (state.mode === 'work') {
+            state.workTodaySeconds += finalDuration;
+          } else if (state.mode === 'break') {
+            state.breakTodaySeconds += finalDuration;
+          }
+
+          const entry = {
+            type: state.mode,
+            start: state.originalStartTime,
+            end: new Date().toISOString(),
+            duration: finalDuration,
+            text: state.currentTask
+          };
+
+          state.log.push(entry);
+        }
+
+        state.mode = null;
+        state.running = false;
+        state.paused = false;
+        state.pausedAt = null;
+        state.accumulatedSeconds = 0;
+        state.currentSeconds = 0;
+        state.manuallyShiftedSeconds = 0;
+        state.currentStartTime = null;
+        state.originalStartTime = null;
+        state.currentTask = '';
+
+        if (intervalId) {
+          clearInterval(intervalId);
+          intervalId = null;
+        }
+
+        updateWorkBreakButtons();
+        els.pauseBtn.disabled = true;
+        els.pauseBtn.textContent = 'Pause';
+        els.taskInput.value = '';
+
+        updateDisplay();
+        renderLog();
+        saveState();
+      }
+
+      function setPulseInterval(interval = 1000) {
+        if (intervalId) {
+          clearInterval(intervalId);
+        }
+
+        intervalId = setInterval(tick, interval);
+      }
+
+      function togglePause() {
+        if (!state.running) return;
+
+        state.paused = !state.paused;
+
+        if (state.paused) {
+          const now = Date.now();
+          const startTime = new Date(state.currentStartTime).getTime();
+          state.accumulatedSeconds = Math.floor((now - startTime) / 1000) + state.accumulatedSeconds;
+          state.pausedAt = new Date().toISOString();
+
+          clearInterval(intervalId);
+          intervalId = null;
+          els.pauseBtn.textContent = 'Resume';
+
+        } else {
+          // Resume: reset start time but keep accumulated seconds
+          state.currentStartTime = new Date().toISOString();
+          state.pausedAt = null;
+
+          setPulseInterval();
+          els.pauseBtn.textContent = 'Pause';
+        }
+
+        updateWorkBreakButtons();
+        updateDisplay();
+        saveState();
+      }
+
+      function makeLogTextEditable(element, entryIndex) {
+        if (element.contentEditable === 'true') return;
+
+        const originalText = element.textContent;
+
+        element.contentEditable = true;
+        element.focus();
+
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+
+        const finishEdit = () => {
+          element.contentEditable = false;
+          const newText = element.textContent.trim();
+
+          if (entryIndex < state.log.length) {
+            state.log[entryIndex].text = newText;
+            saveState();
+            renderLog();
+          }
+        };
+
+        const handleKeyDown = (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            element.blur();
+          } else if (e.key === 'Escape') {
+            element.textContent = originalText;
+            element.blur();
+          }
+        };
+
+        element.addEventListener('blur', finishEdit, {once: true});
+        element.addEventListener('keydown', handleKeyDown);
+
+        element.addEventListener('blur', () => {
+          element.removeEventListener('keydown', handleKeyDown);
+        }, {once: true});
+      }
+
+      function editLogTime(entryIndex, field) {
+        const entry = state.log[entryIndex];
+        const currentValue = field === 'duration'
+          ? formatTime(entry.duration)
+          : new Date(entry.start).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+
+        const input = prompt(
+          field === 'duration'
+            ? 'Enter new duration (hh:mm:ss or hh:mm):'
+            : 'Enter new start time (hh:mm):',
+          currentValue
+        );
+
+        if (!input) return;
+
+        if (field === 'duration') {
+          const seconds = parseTimeInput(input);
+          if (seconds > 0) {
+            const diff = seconds - entry.duration;
+            entry.duration = seconds;
+
+            const startTime = new Date(entry.start);
+            entry.end = new Date(startTime.getTime() + seconds * 1000).toISOString();
+
+            const isEntryToday = new Date(entry.start).toLocaleDateString() === new Date().toLocaleDateString();
+            if (isEntryToday) {
+              if (entry.type === 'work') {
+                state.workTodaySeconds = Math.max(0, state.workTodaySeconds + diff);
+              } else {
+                state.breakTodaySeconds = Math.max(0, state.breakTodaySeconds + diff);
+              }
+            }
+          }
+        } else {
+          const match = input.match(/^(\d{1,2}):(\d{2})$/);
+          if (match) {
+            const date = new Date(entry.start);
+            date.setHours(parseInt(match[1]), parseInt(match[2]), 0);
+            entry.start = date.toISOString();
+
+            entry.end = new Date(date.getTime() + entry.duration * 1000).toISOString();
+          }
+        }
+
+        state.log.sort((a, b) => new Date(a.start) - new Date(b.start));
+
+        saveState();
+        renderLog();
+      }
+
+      function showDeleteConfirmation(entryIndex) {
+        lastFocus = document.activeElement;
+
+        state.pendingDeleteIndex = entryIndex;
+        els.modalOverlay.classList.add('show');
+        els.confirmDialog.classList.add('show');
+
+        els.modalOverlay.setAttribute('aria-hidden','false');
+        els.confirmDialog.setAttribute('aria-hidden','false');
+
+        els.confirmDelete.focus();
+      }
+
+      function hideDeleteConfirmation() {
+        els.modalOverlay.classList.remove('show');
+        els.confirmDialog.classList.remove('show');
+        state.pendingDeleteIndex = null;
+
+        els.modalOverlay.setAttribute('aria-hidden','true');
+        els.confirmDialog.setAttribute('aria-hidden','true');
+        if (lastFocus?.focus) lastFocus.focus();
+      }
+
+      function deleteLogEntry() {
+        if (state.pendingDeleteIndex !== null && state.pendingDeleteIndex >= 0 && state.pendingDeleteIndex < state.log.length) {
+          const entry = state.log[state.pendingDeleteIndex];
+
+          const isEntryToday = new Date(entry.start).toLocaleDateString() === new Date().toLocaleDateString();
+          if (isEntryToday) {
+            if (entry.type === 'work') {
+              state.workTodaySeconds = Math.max(0, state.workTodaySeconds - entry.duration);
+            } else if (entry.type === 'break') {
+              state.breakTodaySeconds = Math.max(0, state.breakTodaySeconds - entry.duration);
+            }
+          }
+
+          state.log.splice(state.pendingDeleteIndex, 1);
+
+          saveState();
+          renderLog();
+          updateDisplay();
+        }
+
+        hideDeleteConfirmation();
+      }
+
+      function renderLog() {
+        const logByDay = {};
+        const allEntries = [];
+        state.log.forEach((entry, index) => {
+          allEntries.push({
+            ...entry,
+            originalIndex: index,
+            current: false
+          });
+        });
+        if (state.running && state.currentStartTime) {
+          allEntries.push({
+            type: state.mode,
+            start: state.originalStartTime,
+            duration: state.currentSeconds,
+            text: els.taskInput.value.trim(),
+            current: true,
+            originalIndex: -1
+          });
+        }
+        allEntries.forEach(entry => {
+          const date = new Date(entry.start).toLocaleDateString();
+          if (!logByDay[date]) {
+            logByDay[date] = [];
+          }
+          logByDay[date].push(entry);
+        });
+        const sortedDays = Object.keys(logByDay).sort((a, b) => new Date(b) - new Date(a));
+        sortedDays.forEach(day => {
+          logByDay[day].sort((a, b) => new Date(b.start) - new Date(a.start));
+        });
+        function esc(s) {
+          return String(s).replace(/[&<>"']/g, c => (
+            c === '&' ? '&amp;' :
+              c === '<' ? '&lt;' :
+                c === '>' ? '&gt;' :
+                  c === '"' ? '&quot;' : '&#39;'
+          ));
+        }
+        els.logContent.innerHTML = sortedDays.map(day => {
+          const entries = logByDay[day];
+          return `
+          <div class="log-day">
+            <div class="log-day-header">${esc(day)}</div>
+            ${entries.map(entry => `
+              <div class="log-entry ${esc(entry.type)} ${entry.current ? 'current' : ''}" 
+                   data-index="${esc(entry.originalIndex)}">
+                <div class="log-entry-header">
+                  <div class="log-entry-time" ${entry.current ? '' : 'data-editable="time"'}>${esc(new Date(entry.start).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'}))}</div>
+                  <div class="log-entry-duration" ${entry.current ? '' : 'data-editable="duration"'}>${formatTimeWithOpacity(entry.duration)}</div>
+                </div>
+                <div class="log-entry-text" ${entry.current ? '' : 'data-editable="text"'}>${esc(entry.text || (entry.type === 'work' ? 'Work' : 'Break'))}</div>
+                ${!entry.current ? '<button class="delete-btn" data-delete="true">×</button>' : ''}
+              </div>
+            `).join('')}
+          </div>
+        `;
+        }).join('');
+        els.logContent.querySelectorAll('.log-entry').forEach(entryEl => {
+          const index = parseInt(entryEl.dataset.index);
+          if (index >= 0) {
+            const textEl = entryEl.querySelector('[data-editable="text"]');
+            if (textEl) {
+              textEl.addEventListener('click', () => makeLogTextEditable(textEl, index));
+            }
+            const timeEl = entryEl.querySelector('[data-editable="time"]');
+            if (timeEl) {
+              timeEl.addEventListener('click', () => editLogTime(index, 'time'));
+            }
+            const durationEl = entryEl.querySelector('[data-editable="duration"]');
+            if (durationEl) {
+              durationEl.addEventListener('click', () => editLogTime(index, 'duration'));
+            }
+            const deleteBtn = entryEl.querySelector('[data-delete="true"]');
+            if (deleteBtn) {
+              deleteBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                showDeleteConfirmation(index);
+              });
+            }
+          }
+        });
+      }
+
+      function saveState() {
+        const today = new Date().toDateString();
+        const lastSaved = localStorage.getItem('lastDate');
+
+        if (lastSaved !== today) {
+          state.workTodaySeconds = 0;
+          state.breakTodaySeconds = 0;
+          localStorage.setItem('lastDate', today);
+        }
+
+        localStorage.setItem('timeTrackerState', JSON.stringify({
+          mode: state.mode,
+          running: state.running,
+          paused: state.paused,
+          pausedAt: state.pausedAt,
+          accumulatedSeconds: state.accumulatedSeconds,
+          currentSeconds: state.currentSeconds,
+          manuallyShiftedSeconds: state.manuallyShiftedSeconds,
+          currentStartTime: state.currentStartTime,
+          originalStartTime: state.originalStartTime,
+          currentTask: state.currentTask,
+          workTodaySeconds: state.workTodaySeconds,
+          breakTodaySeconds: state.breakTodaySeconds,
+          log: state.log,
+          settings: state.settings
+        }));
+      }
+
+      function loadState() {
+        const saved = localStorage.getItem('timeTrackerState');
+        const today = new Date().toDateString();
+        const lastSaved = localStorage.getItem('lastDate');
+
+        if (saved) {
+          const data = JSON.parse(saved);
+          state.log = data.log || [];
+          state.settings = data.settings || state.settings;
+
+          if (lastSaved === today) {
+            state.workTodaySeconds = data.workTodaySeconds || 0;
+            state.breakTodaySeconds = data.breakTodaySeconds || 0;
+
+            if (data.running && data.currentStartTime) {
+              state.mode = data.mode;
+              state.running = data.running;
+              state.paused = data.paused;
+              state.pausedAt = data.pausedAt;
+              state.accumulatedSeconds = data.accumulatedSeconds || 0;
+              state.currentSeconds = data.currentSeconds || 0;
+              state.manuallyShiftedSeconds = data.manuallyShiftedSeconds || 0;
+              state.currentStartTime = data.currentStartTime;
+              state.originalStartTime = data.originalStartTime || data.currentStartTime;
+              state.currentTask = data.currentTask || '';
+              els.taskInput.value = state.currentTask;
+
+              if (!state.paused) {
+                setPulseInterval();
+              }
+
+              updateWorkBreakButtons();
+              els.pauseBtn.disabled = false;
+              els.pauseBtn.textContent = state.paused ? 'Resume' : 'Pause';
+            }
+          }
+        }
+
+        applySettings();
+        renderLog();
+        updateDisplay();
+      }
+
+      function applySettings() {
+        document.body.className = '';
+
+        if (state.settings.theme.startsWith('gradient-')) {
+          document.body.style.background = `var(--${state.settings.theme})`;
+        } else {
+          document.body.classList.add(state.settings.theme);
+          document.body.style.background = '';
+        }
+
+        if (state.settings.font) {
+          document.body.classList.add(`font-${state.settings.font}`);
+        }
+
+        els.themeSelect.value = state.settings.theme;
+        els.soundSelect.value = state.settings.sound;
+        els.fontSelect.value = state.settings.font;
+      }
+
+      function exportLog() {
+        function csvEscape(v) {
+          if (v === null || v === undefined) return '';
+          let s = String(v);
+
+          // Prevent CSV formula injection by prefixing dangerous characters with single quote
+          if (/^[=+\-@\t\r]/.test(s)) {
+            s = "'" + s;
+          }
+
+          return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+        }
+
+        const toISO = (d) => {
+          if (!d) return '';
+          try {
+            const dt = d instanceof Date ? d : new Date(d);
+            return isNaN(dt) ? '' : dt.toISOString();
+          } catch {
+            return '';
+          }
+        };
+
+        const secondsBetween = (start, end) => {
+          const s = start ? new Date(start) : null;
+          const e = end ? new Date(end) : null;
+          if (!s || !e || isNaN(s) || isNaN(e)) return null;
+          const sec = Math.round((e.getTime() - s.getTime()) / 1000);
+          return Number.isFinite(sec) ? Math.max(0, sec) : null;
+        };
+
+        const formatHMS = (totalSeconds) => {
+          if (totalSeconds === null || totalSeconds === undefined || !Number.isFinite(totalSeconds)) return '';
+          const sec = Math.max(0, Math.floor(totalSeconds));
+          const h = Math.floor(sec / 3600);
+          const m = Math.floor((sec % 3600) / 60);
+          const s = sec % 60;
+          const pad = (n) => String(n).padStart(2, '0');
+          return `${pad(h)}:${pad(m)}:${pad(s)}`;
+        };
+
+        const rows = [];
+        rows.push(['Type', 'Start', 'End', 'Duration', 'Duration (seconds)', 'Task']);
+
+        const log = (typeof state === 'object' && Array.isArray(state.log)) ? state.log : [];
+
+        for (const entry of log) {
+          const type = entry?.type ?? '';
+          const startISO = toISO(entry?.start);
+          const endISO = toISO(entry?.end);
+
+          const durSeconds = Math.floor(entry.duration);
+          const durReadable = formatHMS(durSeconds);
+          const task = entry?.text ?? '';
+
+          rows.push([
+            type,
+            startISO,
+            endISO,
+            durReadable,
+            durSeconds ?? '',
+            task
+          ]);
+        }
+
+        // Build CSV with BOM + CRLF line endings for better Excel compatibility
+        const EOL = '\r\n';
+        const csv = rows.map(r => r.map(csvEscape).join(',')).join(EOL) + EOL;
+        const blob = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), csv], {type: 'text/csv;charset=utf-8'});
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `time-log-${new Date().toISOString().split('T')[0]}.csv`;
+
+        try {
+          document.body.appendChild(a);
+          a.click();
+        } finally {
+          a.remove();
+          URL.revokeObjectURL(url);
+        }
+      }
+
+      function importLog() {
+        els.importFileInput.click();
+      }
+
+      function parseImportedCSV(csvText) {
+        const lines = csvText.trim().split(/\r?\n/);
+        if (lines.length < 2) return [];
+        
+        // Skip header row
+        const dataLines = lines.slice(1);
+        const imported = [];
+        
+        for (const line of dataLines) {
+          if (!line.trim()) continue;
+          
+          const values = parseCSVLine(line);
+          
+          if (values.length >= 6) {
+            const [type, start, end, , durationSeconds, text] = values;
+            
+            if ((type === 'work' || type === 'break') && start && durationSeconds) {
+              const duration = parseInt(durationSeconds) || 0;
+              if (duration > 0) {
+                const cleanText = (text || '').replace(/^'/, '');
+                
+                imported.push({
+                  type: type.toLowerCase(),
+                  start,
+                  end: end || new Date(new Date(start).getTime() + duration * 1000).toISOString(),
+                  duration,
+                  text: cleanText || (type === 'work' ? 'Work' : 'Break')
+                });
+              }
+            }
+          }
+        }
+        
+        return imported;
+      }
+
+      function parseCSVLine(line) {
+        const values = [];
+        let current = '';
+        let inQuotes = false;
+        let i = 0;
+        
+        while (i < line.length) {
+          const char = line[i];
+          const nextChar = line[i + 1];
+          
+          if (char === '"') {
+            if (inQuotes && nextChar === '"') {
+              current += '"';
+              i += 2;
+              continue;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (char === ',' && !inQuotes) {
+            values.push(current.trim());
+            current = '';
+          } else {
+            current += char;
+          }
+          i++;
+        }
+        
+        values.push(current.trim());
+        
+        return values.map(value => {
+          if (value.startsWith('"') && value.endsWith('"')) {
+            return value.slice(1, -1);
+          }
+          return value;
+        });
+      }
+
+      function deduplicateEntries(existingLog, newEntries) {
+        const deduplicated = [];
+        
+        for (const newEntry of newEntries) {
+          const isDuplicate = existingLog.some(existing => 
+            existing.type === newEntry.type &&
+            existing.start === newEntry.start &&
+            existing.duration === newEntry.duration &&
+            existing.text === newEntry.text
+          );
+          
+          if (!isDuplicate) {
+            const isDuplicateInNew = deduplicated.some(processed =>
+              processed.type === newEntry.type &&
+              processed.start === newEntry.start &&
+              processed.duration === newEntry.duration &&
+              processed.text === newEntry.text
+            );
+            
+            if (!isDuplicateInNew) {
+              deduplicated.push(newEntry);
+            }
+          }
+        }
+        
+        return deduplicated;
+      }
+
+      function handleFileImport(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const csvText = e.target.result;
+            const importedEntries = parseImportedCSV(csvText);
+            
+            if (importedEntries.length === 0) {
+              alert('No valid entries found in the CSV file.');
+              return;
+            }
+            
+            const finalEntries = deduplicateEntries(state.log, importedEntries);
+            
+            if (finalEntries.length === 0) {
+              alert('All entries in the CSV file already exist in your log.');
+              return;
+            }
+            
+            state.log.push(...finalEntries);
+            
+            state.log.sort((a, b) => new Date(a.start) - new Date(b.start));
+            
+            const today = new Date().toDateString();
+            state.workTodaySeconds = 0;
+            state.breakTodaySeconds = 0;
+            
+            state.log.forEach(entry => {
+              const entryDate = new Date(entry.start).toDateString();
+              if (entryDate === today) {
+                if (entry.type === 'work') {
+                  state.workTodaySeconds += entry.duration;
+                } else if (entry.type === 'break') {
+                  state.breakTodaySeconds += entry.duration;
+                }
+              }
+            });
+            
+            saveState();
+            renderLog();
+            updateDisplay();
+            
+            const skippedCount = importedEntries.length - finalEntries.length;
+            let message = `Successfully imported ${finalEntries.length} entries.`;
+            if (skippedCount > 0) {
+              message += ` Skipped ${skippedCount} duplicate entries.`;
+            }
+            alert(message);
+            
+          } catch (error) {
+            console.error('Import error:', error);
+            alert('Error reading the file. Please make sure it\'s a valid CSV file.');
+          }
+          
+          // Reset file input
+          event.target.value = '';
+        };
+        
+        reader.readAsText(file);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (state.settings.sound === 'none') {
+          if (document.hidden) {
+            if (intervalId) {clearInterval(intervalId); intervalId = null;}
+          } else if (state.running && !state.paused) {
+            tick();
+            setPulseInterval();
+            updateCurrentLogRow();
+          }
+        }
+      });
+
+      document.addEventListener('paste', (e) => {
+        const t = e.target;
+        if (t) {
+          e.preventDefault();
+          const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+          document.execCommand('insertText', false, text);
+        }
+      });
+
+      els.workBtn.addEventListener('click', () => {
+        if (state.mode === 'work' && state.running) {
+          stopTimer();
+        } else {
+          if (state.running) stopTimer();
+          startTimer('work');
+        }
+      });
+
+      els.breakBtn.addEventListener('click', () => {
+        if (state.mode === 'break' && state.running) {
+          stopTimer();
+        } else {
+          if (state.running) stopTimer();
+          startTimer('break');
+        }
+      });
+
+      els.pauseBtn.addEventListener('click', togglePause);
+
+      els.taskInput.addEventListener('input', () => {
+        if (state.running) {
+          state.currentTask = els.taskInput.value.trim();
+          renderLog();
+        }
+      });
+
+      els.toggleLog.addEventListener('click', () => {
+        const isCollapsed = els.logPanel.classList.toggle('collapsed');
+        els.toggleLog.textContent = isCollapsed ? 'LOG' : '←';
+        els.toggleLog.setAttribute('aria-expanded', String(!isCollapsed));
+      });
+
+      els.settingsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+
+        const willShow = !els.settingsMenu.classList.contains('show');
+        els.settingsMenu.classList.toggle('show');
+        els.settingsBtn.setAttribute('aria-expanded', String(willShow));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!els.settingsMenu.contains(e.target) && e.target !== els.settingsBtn) {
+          els.settingsMenu.classList.remove('show');
+          els.settingsBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      els.themeSelect.addEventListener('change', (e) => {
+        state.settings.theme = e.target.value;
+        applySettings();
+        saveState();
+      });
+
+      els.soundSelect.addEventListener('change', (e) => {
+        state.settings.sound = e.target.value;
+        saveState();
+      });
+
+      els.fontSelect.addEventListener('change', (e) => {
+        state.settings.font = e.target.value;
+        applySettings();
+        saveState();
+      });
+
+      els.exportBtn.addEventListener('click', () => {
+        exportLog();
+        els.settingsMenu.classList.remove('show');
+      });
+
+      els.importBtn.addEventListener('click', () => {
+        importLog();
+        els.settingsMenu.classList.remove('show');
+      });
+
+      els.importFileInput.addEventListener('change', handleFileImport);
+
+      els.confirmCancel.addEventListener('click', hideDeleteConfirmation);
+      els.confirmDelete.addEventListener('click', deleteLogEntry);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (els.timeAdjustModal.classList.contains('show')) {
+            hideTimeAdjustModal();
+          }
+          if (els.confirmDialog.classList.contains('show')) {
+            hideDeleteConfirmation();
+          }
+        }
+      });
+
+
+      let adjustMode = null;
+      let lastFocus = null;
+
+      function parseTimeInput(input) {
+        input = input.trim().toLowerCase();
+
+        // "hh:mm:ss" or "hh:mm"
+        if (input.includes(':')) {
+          const parts = input.split(':').map(p => parseInt(p) || 0);
+          if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+          if (parts.length === 2) return parts[0] * 3600 + parts[1] * 60;
+        }
+
+        // "1h 2m 3s", "5m20s", "3h1m2s"
+        const pattern = /(\d+)\s*(h|hr|hour|hours|m|min|minute|minutes|s|sec|second|seconds)/g;
+        let match, total = 0, found = false;
+
+        while ((match = pattern.exec(input)) !== null) {
+          found = true;
+          const num = parseInt(match[1]);
+          const unit = match[2][0]; // just first letter: h/m/s
+          if (unit === 'h') total += num * 3600;
+          else if (unit === 'm') total += num * 60;
+          else total += num;
+        }
+
+        if (found) return total;
+
+        // Fallback: "10s", "5m", "2h"
+        const single = input.match(/^(\d+)\s*(h|hr|hour|hours|m|min|minute|minutes|s|sec|second|seconds)?$/);
+        if (single) {
+          const num = parseInt(single[1]);
+          const unit = (single[2] || 's')[0];
+          if (unit === 'h') return num * 3600;
+          if (unit === 'm') return num * 60;
+          return num;
+        }
+
+        return 0;
+      }
+
+      function updateTimerDisplay() {
+        const h = Math.floor(state.currentSeconds / 3600);
+        const m = Math.floor((state.currentSeconds % 3600) / 60);
+        const s = state.currentSeconds % 60;
+
+        const segments = els.timer.querySelectorAll('.timer-segment');
+
+        if (!segments[0].classList.contains('editing')) {
+          segments[0].textContent = String(h).padStart(2, '0');
+        }
+        if (!segments[1].classList.contains('editing')) {
+          segments[1].textContent = String(m).padStart(2, '0');
+        }
+        if (!segments[2].classList.contains('editing')) {
+          segments[2].textContent = String(s).padStart(2, '0');
+        }
+      }
+
+      function showTimeAdjustModal(mode) {
+        adjustMode = mode;
+        lastFocus = document.activeElement;
+
+        els.modalTitle.textContent = mode === 'add' ? 'Add Time' : 'Subtract Time';
+        els.timeAdjustInput.value = '';
+        els.modalOverlay.classList.add('show');
+        els.timeAdjustModal.classList.add('show');
+        els.timeAdjustInput.focus();
+
+        els.modalOverlay.setAttribute('aria-hidden','false');
+        els.timeAdjustModal.setAttribute('aria-hidden','false');
+        els.modalConfirm.disabled = !state.running;
+      }
+
+      function hideTimeAdjustModal() {
+        els.modalOverlay.classList.remove('show');
+        els.timeAdjustModal.classList.remove('show');
+        adjustMode = null;
+
+        els.modalOverlay.setAttribute('aria-hidden','true');
+        els.timeAdjustModal.setAttribute('aria-hidden','true');
+        if (lastFocus?.focus) lastFocus.focus();
+      }
+
+      function applyTimeAdjustment() {
+        let seconds = parseTimeInput(els.timeAdjustInput.value);
+        if (seconds > 0) {
+          if (adjustMode === 'sub') {
+            seconds = -Math.min(seconds, state.currentSeconds);
+          }
+          state.manuallyShiftedSeconds += seconds;
+          state.currentSeconds = Math.max(0, state.currentSeconds + seconds);
+          updateDisplay();
+          renderLog();
+          saveState();
+        }
+        hideTimeAdjustModal();
+      }
+
+      function makeSegmentEditable(segment) {
+        if (!state.running) return;
+        if (segment.contentEditable === 'true') return;
+
+        const currentValue = segment.textContent;
+        const unit = segment.dataset.unit;
+
+        segment.classList.add('editing');
+        segment.contentEditable = true;
+        segment.focus();
+
+        const range = document.createRange();
+        range.selectNodeContents(segment);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+
+        const finishEdit = () => {
+          segment.contentEditable = false;
+          segment.classList.remove('editing');
+
+          let value = parseInt(segment.textContent) || 0;
+
+          if (unit === 'h') {
+            value = Math.max(0, Math.min(99, value));
+          } else {
+            value = Math.max(0, Math.min(59, value));
+          }
+
+          const h = parseInt(els.timer.querySelector('[data-unit="h"]').textContent) || 0;
+          const m = parseInt(els.timer.querySelector('[data-unit="m"]').textContent) || 0;
+          const s = parseInt(els.timer.querySelector('[data-unit="s"]').textContent) || 0;
+
+          const oldSeconds = state.currentSeconds;
+          const newSeconds = h * 3600 + m * 60 + s;
+          const diff = newSeconds - oldSeconds;
+
+          state.manuallyShiftedSeconds += diff;
+          state.currentSeconds = newSeconds;
+
+          updateDisplay();
+          renderLog();
+          saveState();
+        };
+
+        segment.addEventListener('blur', finishEdit, {once: true});
+        segment.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            segment.blur();
+          } else if (e.key === 'Escape') {
+            segment.textContent = currentValue;
+            segment.blur();
+          }
+          if (e.key.length === 1 && !/\d/.test(e.key)) {
+            e.preventDefault();
+          }
+        });
+      }
+
+      els.addTimeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showTimeAdjustModal('add');
+      });
+
+      els.subTimeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showTimeAdjustModal('sub');
+      });
+
+      els.modalCancel.addEventListener('click', hideTimeAdjustModal);
+
+      els.modalOverlay.addEventListener('click', (e) => {
+        if (e.target === els.modalOverlay) {
+          if (els.timeAdjustModal.classList.contains('show')) {
+            hideTimeAdjustModal();
+          }
+          if (els.confirmDialog.classList.contains('show')) {
+            hideDeleteConfirmation();
+          }
+        }
+      });
+
+      els.modalConfirm.addEventListener('click', applyTimeAdjustment);
+
+      els.timeAdjustInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          applyTimeAdjustment();
+        }
+      });
+
+      els.timer.addEventListener('click', (e) => {
+        if (e.target.classList.contains('timer-segment')) {
+          makeSegmentEditable(e.target);
+        }
+      });
+
+      let wheelBuffer = 0;
+
+      els.timer.addEventListener('wheel', (e) => {
+        if (!state.running) return;
+        if (!e.target.classList.contains('timer-segment') || !e.target.classList.contains('editing')) return;
+
+        if (e.ctrlKey) return; // ignore pinch zoom
+        e.preventDefault();
+
+        const segment = e.target;
+        const unit = segment.dataset.unit;
+        const isTouchpad = Math.abs(e.deltaY) < 50; // small delta → touchpad
+        const stepSize = isTouchpad ? 100 : 1;      // touchpad accumulates, mouse = instant
+        let delta = 0;
+
+        if (isTouchpad) {
+          wheelBuffer += e.deltaY;
+          if (Math.abs(wheelBuffer) >= stepSize) {
+            delta = wheelBuffer > 0 ? -1 : 1;
+            wheelBuffer = 0;
+          }
+        } else {
+          delta = e.deltaY > 0 ? -1 : 1;
+        }
+
+        if (!delta) return;
+
+        let value = parseInt(segment.textContent) || 0;
+        value = Math.max(0, Math.min(unit === 'h' ? 99 : 59, value + delta));
+        segment.textContent = String(value).padStart(2, '0');
+
+        const h = +els.timer.querySelector('[data-unit="h"]').textContent || 0;
+        const m = +els.timer.querySelector('[data-unit="m"]').textContent || 0;
+        const s = +els.timer.querySelector('[data-unit="s"]').textContent || 0;
+        const newSeconds = h * 3600 + m * 60 + s;
+
+        state.manuallyShiftedSeconds += newSeconds - state.currentSeconds;
+        state.currentSeconds = newSeconds;
+
+        updateDisplay();
+        renderLog();
+        saveState();
+      }, {passive: false});
+
+      loadState();
+  </script>
+
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js")
+        .catch(console.error);
+    });
+  }
+  </script>
+
+</body>
+
+</html>
